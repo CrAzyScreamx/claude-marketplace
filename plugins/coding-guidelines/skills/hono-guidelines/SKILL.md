@@ -60,6 +60,7 @@ Follow these before writing any TypeScript backend code that runs on Node. Runni
 - `drizzle.config.ts`: `defineConfig({ dialect: 'postgresql', schema, out: './drizzle', casing: 'snake_case', dbCredentials: { url } })`. Read the URL from env, never a literal.
 
 ## Testing (Vitest)
+- **Before writing or changing any test, read `references/testing.md`**: map the existing tests, extend before creating, and validity-gate every test.
 - Colocate `*.test.ts` files next to the code. Test routes through `app.request(path, init)` and assert status and body. Test services as plain functions.
 - Run DB tests against a real disposable Postgres (a Docker container or a CI service) with migrations applied. Isolate each test in a rolled-back transaction or a truncate. Don't mock Drizzle.
 - Use `test.each` instead of copy-pasted cases, and use `vi.mock` / `vi.spyOn` sparingly, only for external HTTP and clocks.

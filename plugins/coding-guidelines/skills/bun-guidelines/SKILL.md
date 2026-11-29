@@ -46,6 +46,7 @@ Follow these before writing any TypeScript that runs on Bun. Bun is the runtime,
 - Build only when shipping: `bun build src/index.ts --outdir dist --target bun`; single binary with `--compile`.
 
 ## Testing (bun test)
+- **Before writing or changing any test, read `references/testing.md`**: map the existing tests, extend before creating, and validity-gate every test.
 - `bun test` discovers `*.test.ts` / `*.spec.ts`. Import from `bun:test`, not jest/vitest.
 - Test behavior at the public boundary, not internals. `test.each` over copy-pasted cases. `mock()` / `spyOn()` sparingly.
 - Every non-trivial function (branch, loop, parser, money/security path) leaves one runnable check behind.

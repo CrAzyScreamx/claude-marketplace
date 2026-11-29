@@ -45,10 +45,12 @@ Follow these before writing any React/TypeScript frontend code.
 - Never build controlled inputs by hand when RHF covers it. For MUI fields, bind via `Controller`.
 
 ## Tooling — run before done
+- **Before writing or changing any test, read `references/testing.md`**: map the existing tests, extend before creating, and validity-gate every test.
 - Lint + fix: `pnpm eslint . --fix`
 - Format: `pnpm prettier --write .`
 - Types: `pnpm tsc --noEmit`
-- All three must pass clean before handing off.
+- Tests: `pnpm vitest run` (when tests exist)
+- All must pass clean before handing off.
 
 ## Laziness
 - Native platform first: `<input type="date">`, CSS (`:has`, container queries, grid) over JS, `<dialog>` over a modal lib. No new dependency for what a few lines or an installed lib already does.

@@ -74,6 +74,7 @@ lib/
 - Test on a real device or emulator before calling it done — a screen that only renders in the widget tree isn't verified.
 
 ## Tooling — run before done
+- **Before writing or changing any test, read `references/testing.md`**: map the existing tests, extend before creating, and validity-gate every test.
 - Codegen (when annotations changed): `dart run build_runner build --delete-conflicting-outputs`
 - Format: `dart format .`
 - Analyze (type + lint gate): `flutter analyze`

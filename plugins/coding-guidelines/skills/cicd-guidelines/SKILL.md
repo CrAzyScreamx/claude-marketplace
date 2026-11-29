@@ -49,6 +49,7 @@ Follow these before writing or editing any workflow in `.github/workflows/`. Use
 - `snake_case` or `kebab-case` job/step ids consistently; match the repo's existing style.
 
 ## Tooling — run before done
+- **Before writing or changing any test, read `references/testing.md`**: map the existing tests, extend before creating, and validity-gate every test.
 - Lint: `actionlint` on every changed workflow (validates syntax, `if:` expressions, and action inputs). Fix every warning.
 - YAML lint: `yamllint .github/workflows/` if the repo already uses yamllint.
 - Dry-run locally with `act` where feasible (`act push`) to catch job-graph and step errors before pushing.

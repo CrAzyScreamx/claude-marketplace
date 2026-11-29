@@ -40,6 +40,7 @@ Follow these before writing any Dockerfile or packaging an app into an image. La
 - Comments minimal — explain *why* (a non-obvious flag, a cache trick), never *what*.
 
 ## Tooling — run before done
+- **Before writing or changing any test, read `references/testing.md`**: map the existing tests, extend before creating, and validity-gate every test.
 - Lint: `hadolint Dockerfile` (fix every warning or justify with an inline `# hadolint ignore=DLxxxx`).
 - Build clean: `docker build -t app:test .` — must succeed with no warnings.
 - Verify: run the image, confirm it starts as non-root (`docker run --rm app:test id`) and the healthcheck passes.

@@ -39,6 +39,7 @@ Don't load a reference the task doesn't touch. A plain CLI with no DB/API/cache 
 - No mutable default args. Guard entry points with `if __name__ == "__main__":`.
 
 ## Testing (pytest)
+- **Before writing or changing any test, read `references/testing.md`**: map the existing tests, extend before creating, and validity-gate every test.
 - `pytest`, tests in `tests/`, files `test_*.py`, plain `assert`. Fixtures only when they remove real duplication.
 - Test behavior at the public boundary, not internals. Parametrize (`@pytest.mark.parametrize`) over copy-pasted cases.
 - Every non-trivial function (branch, loop, parser, money/security path) leaves one runnable check behind.
