@@ -12,8 +12,8 @@ The generated skill's name MUST keep the `-guidelines` suffix (e.g. `react-guide
 ## Output contract — non-negotiable
 
 Writing the SKILL.md is not the finish line. Both of these must happen, in order:
-1. **Package as a plugin (step 6).** Never write a bare `SKILL.md` into a skills directory — especially not `~/.claude/skills/`. The output is a plugin folder (`<plugin>/.claude-plugin/plugin.json` + `skills/<skill>-guidelines/SKILL.md`). A lone SKILL.md is a failed run.
-2. **Ask the placement question (step 7)** and register the plugin in a marketplace's `plugins[]`. Don't end the run without asking whether to save it in a remote marketplace or locally, then writing the marketplace entry.
+1. **Ask the placement question (step 6).** Don't end the run without asking whether to save it in a remote marketplace or locally.
+2. **Package as a plugin and register it (step 7).** Never write a bare `SKILL.md` into a skills directory — especially not `~/.claude/skills/`. The output is a plugin folder (`<plugin>/.claude-plugin/plugin.json` + `skills/<stack>-guidelines/SKILL.md`) plus an entry in a marketplace's `plugins[]`. A lone SKILL.md is a failed run.
 
 Caught yourself about to hand off after only writing a SKILL.md? Stop — steps 6–7 were skipped.
 
@@ -62,26 +62,28 @@ Pin the exact lint/format/type commands the category's reference file names (ste
 ### 5. Point at live docs
 Instruct the generated skill to use the **Context7 MCP** for current, version-accurate docs of the libraries/frameworks in the stack — never rely on training data for API syntax, config, or migrations.
 
-### 6. Write the SKILL.md body to a temp file
-Write the terse, imperative guideline rules (lean — no prose padding) to a temp file, e.g. `<scratchpad>/<stack>-guidelines.SKILL.md`. Include the full frontmatter (`name: <stack>-guidelines`, where `<stack>` is the bare framework/language — e.g. `react` → `react-guidelines` — plus a `description` that tells Claude to invoke it before writing this stack). This temp file is the INPUT to the scaffold script — do NOT write it into any skills directory yourself.
+### 6. Ask name & placement
+The **plugin name and skill name are separate**: the skill name is `<stack>-guidelines`, where `<stack>` is the bare framework/language (e.g. `react` → `react-guidelines`), and MUST end in `-guidelines`; the plugin name is a plain package name (e.g. `react-frontend`) — pick a sensible one and confirm with the user.
 
-The **plugin name and skill name are separate**: the skill name is `<stack>-guidelines` and MUST end in `-guidelines` (the coder resolves the guideline by that suffix); the plugin name is a plain package name (e.g. `react-frontend`) — pick a sensible one and confirm with the user.
+Then ask: **is there a remote marketplace you work with that you want this saved in?**
+- **Yes** → they give its local path → that path is the marketplace root.
+- **No** → save locally: use this marketplace's root.
 
-### 7. Ask placement, then run the scaffold script — the ONLY approved packaging
-First ask the user: **is there a remote marketplace you work with that you want this saved in?**
-- **Yes** → they give its local path → that path is `--dest`.
-- **No** → save locally: `--dest` is this marketplace's root.
+If a plugin of that name already exists there (in `marketplace.json` or on disk), ask the user whether to **overwrite** it or pick a new name. Never overwrite without asking.
 
-Then package + register in one deterministic step by RUNNING the script (never hand-write plugin files, never drop a bare SKILL.md):
+### 7. Write the plugin & register it
+Create the plugin folder where the marketplace already keeps its plugins (e.g. `plugins/`), or directly under the root if it has none:
 ```
-node "${CLAUDE_PLUGIN_ROOT}/skills/guideline-builder/scaffold.mjs" \
-  --plugin <plugin-name> --skill <stack>-guidelines \
-  --dest <marketplace-root> \
-  --description "<invoke-before-writing description>" --body <temp-SKILL.md>
+<plugin-name>/
+  .claude-plugin/plugin.json              # name, description, version "1.0.0"
+  skills/<stack>-guidelines/SKILL.md
+  skills/<stack>-guidelines/references/   # only if SKILL.md points at reference files
 ```
-Bundle any reference files the SKILL.md points at with repeated `--ref <name>=<path>` flags — each copies `<path>` into `skills/<stack>-guidelines/references/<name>`, and `<name>` may include subdirs (e.g. `--ref db/postgres.md=<temp-postgres.md>`). Write each reference body to its own temp file first, same as the SKILL.md body.
+- **SKILL.md**: terse, imperative rules (lean — no prose padding) with frontmatter: `name: <stack>-guidelines` plus a `description` that tells Claude to invoke it before writing this stack.
+- **Register**: add `{ "name", "source", "description" }` to `plugins[]` in `<marketplace-root>/.claude-plugin/marketplace.json`; `source` is the plugin folder's path relative to the root, starting with `./`. Leave every other entry untouched; on overwrite, replace the existing entry instead of duplicating it.
+- **No marketplace file yet**: ask the user for a marketplace name and owner, then create it as `{ "name", "owner": { "name" }, "plugins": [] }`.
 
-The script creates `<dest>/<plugin-name>/` with `plugin.json` + `skills/<stack>-guidelines/SKILL.md` (plus any `references/` files), and appends the entry to `<dest>/.claude-plugin/marketplace.json`. If that marketplace file doesn't exist yet, add `--market-name <name> --owner <owner>` (ask the user) and the script creates it. It refuses to overwrite an existing plugin of the same name (checking both the marketplace and the plugin dir on disk) and exits 2 — if that happens, ask the user whether to **overwrite** (re-run the same command with `--force`) or pick a new `--plugin` name. A run that ends without this script having succeeded is a FAILED run.
+Finish by running `claude plugin validate <marketplace-root>` and `claude plugin validate <plugin-folder>`, and fix any errors.
 
 ### 8. Hand off
 - A freshly-written plugin is NOT installed as a loadable skill this session. Report the exact SKILL.md path and **read it back by path**; the coder loads the guidelines by reading that file until the plugin is installed in a later session.
