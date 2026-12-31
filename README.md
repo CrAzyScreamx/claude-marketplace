@@ -37,3 +37,7 @@ mods/<name>/                      interface mods
 ```
 
 After changing anything, run `claude plugin validate .` and bump the `version` in that plugin's `plugin.json`.
+
+## License
+
+[MIT](LICENSE)
