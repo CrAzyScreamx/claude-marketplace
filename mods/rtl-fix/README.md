@@ -2,6 +2,8 @@
 
 A mod that displays Hebrew and Arabic text correctly in your messages and in Claude's replies. Most terminals don't handle right-to-left text, so it appears backwards; this mod reorders it for display. Messages without right-to-left text are left alone, and so are code blocks.
 
+It only acts in the terminal. The desktop app, VS Code and mobile already lay out right-to-left text themselves, so messages there are untouched.
+
 There's nothing to run. It works as soon as it's installed.
 
 ## Install

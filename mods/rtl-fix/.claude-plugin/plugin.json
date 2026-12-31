@@ -1,6 +1,6 @@
 {
   "name": "rtl-fix",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Displays Hebrew/Arabic (RTL) text correctly in your messages and Claude's replies",
   "userConfig": {
     "mode": {

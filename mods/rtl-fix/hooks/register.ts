@@ -9,12 +9,13 @@ const fixFor = (isMarks: boolean) => (text: string, viewport?: { columns: number
 export const register: Register = (on, options) => {
   const fix = fixFor(options?.mode === 'marks')
 
-  on('ui.render', { component: 'UserMessage' }, ($, e, next) => {
+  // Terminal only: the desktop app, VS Code and mobile lay out RTL text themselves.
+  on('ui.render', { component: 'UserMessage', surface: 'terminal' }, ($, e, next) => {
     if (!hasRtl(e.props.text)) return next(e)
     return next({ ...e, props: { ...e.props, text: fix(e.props.text, e.viewport) } })
   })
 
-  on('ui.render', { component: 'AssistantMessage' }, ($, e, next) => {
+  on('ui.render', { component: 'AssistantMessage', surface: 'terminal' }, ($, e, next) => {
     if (!hasRtl(e.props.text)) return next(e)
     return next({ ...e, props: { ...e.props, text: fix(e.props.text, e.viewport) } })
   })
